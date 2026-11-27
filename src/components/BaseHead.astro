@@ -46,6 +46,8 @@ const organization = {
   url: Astro.site?.href,
   email: BUSINESS.email,
   telephone: BUSINESS.telephoneIntl,
+  description: SITE_DESCRIPTION,
+  areaServed: BUSINESS.areaServed.map((name) => ({ "@type": "Place", name })),
   logo: new URL("/favicon/android-chrome-512x512.png", Astro.site).href,
   image: new URL(OG_IMAGE.src, Astro.site).href,
   sameAs: BUSINESS.sameAs,

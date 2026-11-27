@@ -81,3 +81,11 @@ export const CAPABILITIES = [
   { icon: "lucide:clipboard-check", title: "Inspections & reports", text: "Condition, safety and lifespan reports on your equipment." },
   { icon: "lucide:package", title: "Spare parts", text: "Parts sourced for you, or shop direct at Skip Bits." },
 ];
+
+/** The group's websites, linked from every footer. The current site is left out where it's shown. */
+export const OUR_SITES = [
+  { name: "Britannia IoT", href: "https://britanniaiot.co.uk/", blurb: "Smart bin sensors and waste collection software" },
+  { name: "Caledonia Containers", href: "https://caledoniacontainers.co.uk/", blurb: "Skip and container manufacturing and repairs" },
+  { name: "Dusty Bins", href: "https://dustybins.co.uk/", blurb: "Recycling bins, litter bins and wheelie bins" },
+  { name: "Skip Bits", href: "https://skipbits.co.uk/", blurb: "Skip and container parts, lids and bin spares" },
+];

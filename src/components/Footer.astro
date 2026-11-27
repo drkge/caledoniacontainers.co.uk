@@ -2,10 +2,11 @@
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import Logo from "./Logo.astro";
-import { BUSINESS, SHOPS, TEL_HREF, MAILTO_HREF, DIRECTIONS_HREF } from "@/consts";
+import { BUSINESS, OUR_SITES, SITE_URL, SHOPS, TEL_HREF, MAILTO_HREF, DIRECTIONS_HREF } from "@/consts";
 
 const services = (await getCollection("service")).sort((a, b) => a.data.order - b.data.order);
 const year = new Date().getFullYear();
+const otherSites = OUR_SITES.filter((site) => !site.href.startsWith(SITE_URL));
 const heading = "eyebrow mb-5 text-white";
 const link = "transition-colors hover:text-white";
 ---
@@ -83,6 +84,24 @@ const link = "transition-colors hover:text-white";
         </p>
       </address>
     </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <nav aria-labelledby="our-sites" class="wrap flex flex-col gap-3 py-6 text-sm lg:flex-row lg:items-baseline lg:gap-8">
+      <h2 id="our-sites" class="eyebrow shrink-0 text-steel-400">Our other sites</h2>
+      <ul class="flex flex-wrap gap-x-8 gap-y-2">
+        {
+          otherSites.map((site) => (
+            <li>
+              <a href={site.href} class="hover:underline">
+                <span class="font-semibold text-white">{site.name}</span>
+                <span class="text-steel-400"> · {site.blurb}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
 
   <div class="border-t border-white/10">
