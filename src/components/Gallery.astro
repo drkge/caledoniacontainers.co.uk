@@ -30,6 +30,7 @@ const aspect = items.some((i) => i.portrait) ? "aspect-[3/4]" : "aspect-[4/3]";
             src={img}
             alt={alt}
             widths={[400, 640, 900]}
+            quality={60}
             sizes="(min-width: 640px) 360px, 100vw"
             class:list={["w-full object-cover", aspect]}
           />
