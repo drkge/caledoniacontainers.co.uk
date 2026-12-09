@@ -7,7 +7,7 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || path.startsWith(href);
 ---
 
-<div class="hidden bg-steel-950 text-sm text-steel-300 md:block">
+<aside aria-label="Contact details" class="hidden bg-steel-950 text-sm text-steel-300 md:block">
   <div class="wrap flex h-10 items-center justify-between">
     <p>Skip manufacturer &amp; container specialists · Lugton, Ayrshire</p>
     <div class="flex items-center gap-6">
@@ -21,7 +21,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
       </a>
     </div>
   </div>
-</div>
+</aside>
 
 <header class="sticky top-0 z-50 border-b border-steel-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
   <div class="wrap flex h-18 items-center justify-between gap-6">

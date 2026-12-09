@@ -5,8 +5,11 @@ import type { CollectionEntry } from "astro:content";
 
 interface Props {
   service: CollectionEntry<"service">;
+  /** Use h2 where the cards sit straight under the page h1. */
+  headingLevel?: 2 | 3;
 }
-const { service } = Astro.props;
+const { service, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? "h2" : "h3";
 const { title, description, heroImage, heroAlt } = service.data;
 ---
 
@@ -22,12 +25,12 @@ const { title, description, heroImage, heroAlt } = service.data;
     />
   </div>
   <div class="flex flex-1 flex-col p-6">
-    <h3 class="font-display text-2xl font-bold tracking-tight text-steel-950 uppercase">
+    <Heading class="font-display text-2xl font-bold tracking-tight text-steel-950 uppercase">
       <!-- Stretched link: the whole card is clickable, but its name is just the title. -->
       <a href={`/services/${service.id}/`} class="after:absolute after:inset-0 focus-visible:outline-none">
         {title}
       </a>
-    </h3>
+    </Heading>
     <p class="mt-2 leading-relaxed text-steel-600">{description}</p>
     <p class="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-brand-600" aria-hidden="true">
       Learn more
