@@ -13,6 +13,8 @@ const service = defineCollection({
       order: z.number(),
       heroImage: image(),
       heroAlt: z.string(),
+      /** Which part of the hero to keep when it is cropped to 1200 x 630 for link previews. */
+      shareCrop: z.enum(["attention", "centre", "top", "bottom"]).default("attention"),
       /** Short "at a glance" points shown above the body copy. */
       highlights: z.array(z.string()).default([]),
     }),

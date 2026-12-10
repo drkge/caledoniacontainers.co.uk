@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { service } = Astro.props;
-const { title, description, heroImage, heroAlt, highlights } = service.data;
+const { title, description, heroImage, heroAlt, highlights, shareCrop } = service.data;
 const { Content } = await render(service);
 
 const others = (await getCollection("service"))
@@ -32,8 +32,8 @@ const trail: Crumb[] = [
   { name: title, href: Astro.url.pathname },
 ];
 
-// A real JPEG of the hero for structured data and social cards.
-const shareImage = await getImage({ src: heroImage, width: 1200, format: "jpg" });
+// A 1200 x 630 JPEG of the hero (the size link previews show) for structured data and social cards.
+const shareImage = await getImage({ src: heroImage, width: 1200, height: 630, fit: "cover", position: shareCrop, format: "jpg", quality: 75 });
 
 const serviceSchema = {
   "@type": "Service",
