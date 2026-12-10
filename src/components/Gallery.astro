@@ -18,7 +18,8 @@ const items = await Promise.all(
 );
 const cols = items.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
 // If any shot is portrait, crop the whole row portrait so the tops line up.
-const aspect = items.some((i) => i.portrait) ? "aspect-[3/4]" : "aspect-[4/3]";
+const portrait = items.some((i) => i.portrait);
+const aspect = portrait ? "aspect-[3/4]" : "aspect-[4/3]";
 ---
 
 <div class:list={["not-prose my-10 grid grid-cols-1 gap-4", cols]}>
@@ -30,6 +31,9 @@ const aspect = items.some((i) => i.portrait) ? "aspect-[3/4]" : "aspect-[4/3]";
             src={img}
             alt={alt}
             widths={[400, 640, 900]}
+            width={900}
+            height={portrait ? 1200 : 675}
+            fit="cover"
             quality={60}
             sizes="(min-width: 640px) 360px, 100vw"
             class:list={["w-full object-cover", aspect]}

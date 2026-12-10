@@ -44,6 +44,9 @@ const { eyebrow, title, lead, trail, image, imageAlt = "" } = Astro.props;
             src={image}
             alt={imageAlt}
             widths={[600, 900, 1200]}
+            width={1200}
+            height={900}
+            fit="cover"
             sizes="(min-width: 1024px) 560px, 100vw"
             loading="eager"
             fetchpriority="high"
