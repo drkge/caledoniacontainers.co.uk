@@ -47,6 +47,11 @@ export const BUSINESS = {
 export const TEL_HREF = `tel:${BUSINESS.telephoneIntl}`;
 export const MAILTO_HREF = `mailto:${BUSINESS.email}`;
 export const QUOTE_MAILTO_HREF = `mailto:${BUSINESS.email}?subject=${encodeURIComponent("Quote request")}`;
+/** The business on Google Maps, for structured data. */
+export const MAP_HREF =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent("Caledonia Containers, 3 Irvine Road, Lugton Bridge, Lugton, KA3 4ED");
+
 export const DIRECTIONS_HREF =
   "https://www.google.com/maps/dir/?api=1&destination=" +
   encodeURIComponent("3 Irvine Road, Lugton Bridge, Lugton, KA3 4ED");

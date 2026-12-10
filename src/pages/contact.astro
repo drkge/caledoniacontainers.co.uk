@@ -5,9 +5,7 @@ import PageHeader from "@/components/PageHeader.astro";
 import OpeningHours from "@/components/OpeningHours.astro";
 import { breadcrumbList, type Crumb } from "@/lib/schema";
 import {
-  SITE_URL,
   BUSINESS,
-  OG_IMAGE,
   TEL_HREF,
   MAILTO_HREF,
   QUOTE_MAILTO_HREF,
@@ -21,39 +19,6 @@ const trail: Crumb[] = [
   { name: "Contact", href: "/contact/" },
 ];
 
-const localBusiness = {
-  "@type": "LocalBusiness",
-  "@id": `${SITE_URL}/#localbusiness`,
-  name: BUSINESS.legalName,
-  description,
-  url: `${SITE_URL}/`,
-  image: `${SITE_URL}${OG_IMAGE.src}`,
-  email: BUSINESS.email,
-  telephone: BUSINESS.telephoneIntl,
-  parentOrganization: { "@id": `${SITE_URL}/#organization` },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: BUSINESS.address.street,
-    addressLocality: BUSINESS.address.locality,
-    addressRegion: BUSINESS.address.region,
-    postalCode: BUSINESS.address.postalCode,
-    addressCountry: BUSINESS.address.country,
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: BUSINESS.geo.latitude,
-    longitude: BUSINESS.geo.longitude,
-  },
-  areaServed: BUSINESS.areaServed.map((name) => ({ "@type": "AdministrativeArea", name })),
-  openingHoursSpecification: BUSINESS.hours
-    .filter((row) => row.days.length > 0)
-    .map((row) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: row.days.map((day) => `https://schema.org/${day}`),
-      opens: row.opens,
-      closes: row.closes,
-    })),
-};
 
 const channels = [
   {
@@ -94,7 +59,7 @@ const quoteChecklist = [
 ];
 ---
 
-<BaseLayout title="Contact Us" description={description} schema={[breadcrumbList(trail), localBusiness]}>
+<BaseLayout title="Contact Us, Lugton, Ayrshire" description={description} schema={[breadcrumbList(trail)]}>
   <PageHeader
     trail={trail}
     eyebrow="Contact"

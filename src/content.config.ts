@@ -13,6 +13,10 @@ const service = defineCollection({
       order: z.number(),
       heroImage: image(),
       heroAlt: z.string(),
+      /** Title for search results and browser tabs; defaults to the title. Name the place, e.g. "…, Ayrshire". */
+      metaTitle: z.string().optional(),
+      /** Description for search results; defaults to the description. Up to about 155 characters. */
+      metaDescription: z.string().max(160).optional(),
       /** Which part of the hero to keep when it is cropped to 1200 x 630 for link previews. */
       shareCrop: z.enum(["attention", "centre", "top", "bottom"]).default("attention"),
       /** Short "at a glance" points shown above the body copy. */

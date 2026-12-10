@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { service } = Astro.props;
-const { title, description, heroImage, heroAlt, highlights, shareCrop } = service.data;
+const { title, description, metaTitle, metaDescription, heroImage, heroAlt, highlights, shareCrop } = service.data;
 const { Content } = await render(service);
 
 const others = (await getCollection("service"))
@@ -48,8 +48,8 @@ const serviceSchema = {
 ---
 
 <BaseLayout
-  title={title}
-  description={description}
+  title={metaTitle ?? title}
+  description={metaDescription ?? description}
   image={shareImage.src}
   schema={[breadcrumbList(trail), serviceSchema]}
 >

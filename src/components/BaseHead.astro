@@ -7,7 +7,7 @@ import "../styles/global.css";
 import displayBold from "@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url";
 import textRegular from "@fontsource/barlow/files/barlow-latin-400-normal.woff2?url";
 import textSemibold from "@fontsource/barlow/files/barlow-latin-600-normal.woff2?url";
-import { SITE_TITLE, SITE_DESCRIPTION, OG_IMAGE, BUSINESS } from "../consts";
+import { SITE_TITLE, SITE_DESCRIPTION, OG_IMAGE, BUSINESS, MAP_HREF } from "../consts";
 
 interface Props {
   title: string;
@@ -38,8 +38,10 @@ const pageTitle = title.includes(SITE_TITLE)
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
 
+// A local business (a kind of Organization) on every page, so search engines see
+// the address, map position and opening hours wherever they land.
 const organization = {
-  "@type": "Organization",
+  "@type": "LocalBusiness",
   "@id": new URL("/#organization", Astro.site).href,
   name: BUSINESS.name,
   legalName: BUSINESS.legalName,
@@ -47,7 +49,7 @@ const organization = {
   email: BUSINESS.email,
   telephone: BUSINESS.telephoneIntl,
   description: SITE_DESCRIPTION,
-  areaServed: BUSINESS.areaServed.map((name) => ({ "@type": "Place", name })),
+  areaServed: BUSINESS.areaServed.map((name) => ({ "@type": "AdministrativeArea", name })),
   logo: new URL("/favicon/android-chrome-512x512.png", Astro.site).href,
   image: new URL(OG_IMAGE.src, Astro.site).href,
   sameAs: BUSINESS.sameAs,
@@ -59,6 +61,20 @@ const organization = {
     postalCode: BUSINESS.address.postalCode,
     addressCountry: BUSINESS.address.country,
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: BUSINESS.geo.latitude,
+    longitude: BUSINESS.geo.longitude,
+  },
+  hasMap: MAP_HREF,
+  openingHoursSpecification: BUSINESS.hours
+    .filter((row) => row.days.length > 0)
+    .map((row) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: row.days.map((day) => `https://schema.org/${day}`),
+      opens: row.opens,
+      closes: row.closes,
+    })),
 };
 
 const website = {
