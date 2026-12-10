@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import Logo from "./Logo.astro";
+import OpeningHours from "./OpeningHours.astro";
 import { BUSINESS, OUR_SITES, SITE_URL, SHOPS, TEL_HREF, MAILTO_HREF, DIRECTIONS_HREF } from "@/consts";
 
 const services = (await getCollection("service")).sort((a, b) => a.data.order - b.data.order);
@@ -83,6 +84,13 @@ const link = "transition-colors hover:text-white";
           </a>
         </p>
       </address>
+      <div class="mt-6 flex gap-3">
+        <Icon name="lucide:clock" class="mt-1 size-4 shrink-0 text-brand-400" />
+        <div>
+          <h3 class="font-semibold text-white">Opening hours</h3>
+          <OpeningHours class="mt-2 text-sm" timeClass="text-white" />
+        </div>
+      </div>
     </div>
   </div>
 

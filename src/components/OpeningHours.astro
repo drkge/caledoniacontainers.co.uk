@@ -1,0 +1,22 @@
+---
+import { BUSINESS } from "@/consts";
+
+interface Props {
+  class?: string;
+  /** Classes for the times, so they can stand out against the label. */
+  timeClass?: string;
+}
+
+const { class: className, timeClass } = Astro.props;
+---
+
+<dl class:list={["grid grid-cols-[auto_1fr] gap-x-4 gap-y-1", className]}>
+  {
+    BUSINESS.hours.map((row) => (
+      <>
+        <dt>{row.label}</dt>
+        <dd class={timeClass}>{row.display}</dd>
+      </>
+    ))
+  }
+</dl>

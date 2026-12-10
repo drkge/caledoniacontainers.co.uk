@@ -34,6 +34,12 @@ export const BUSINESS = {
   addressLines: ["3 Irvine Road", "Lugton Bridge", "Lugton, Ayrshire", "KA3 4ED"],
   geo: { latitude: 55.744867, longitude: -4.534255 },
   areaServed: ["Ayrshire", "Glasgow", "Scotland"],
+  /** Opening hours, shown in the footer and on the contact page and used in structured data. */
+  hours: [
+    { label: "Monday to Thursday", days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "08:00", closes: "17:00", display: "8am–5pm" },
+    { label: "Friday", days: ["Friday"], opens: "08:00", closes: "14:30", display: "8am–2:30pm" },
+    { label: "Saturday and Sunday", days: [], display: "Closed" },
+  ],
   linkedin: "https://www.linkedin.com/in/grahamsmuk/",
   sameAs: ["https://www.linkedin.com/in/grahamsmuk/", "https://skipbits.co.uk"],
 };
