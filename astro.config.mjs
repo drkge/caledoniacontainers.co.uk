@@ -4,10 +4,12 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
+import { readdirSync } from "node:fs";
 import { readdir, rename, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 import { SITE_URL } from "./src/consts";
+import { lastChanged } from "./src/lib/git-dates.mjs";
 
 /**
  * The directory build format writes a redirect for "/parts.html" as
@@ -39,6 +41,22 @@ const PRIORITIES = [
   [/^\/(about|contact)\/$/, 0.6, "yearly"],
 ];
 
+/**
+ * The source files behind each page, so its sitemap <lastmod> is the date its
+ * content last changed.
+ * @type {Map<string, string[]>}
+ */
+const SOURCES = new Map([
+  ["/", ["src/pages/index.astro"]],
+  ["/about/", ["src/pages/about.astro"]],
+  ["/contact/", ["src/pages/contact.astro"]],
+  ["/privacy/", ["src/pages/privacy.astro"]],
+  ["/services/", ["src/pages/services/index.astro", "src/content/service"]],
+]);
+for (const f of readdirSync("./src/content/service").filter((f) => f.endsWith(".mdx"))) {
+  SOURCES.set(`/services/${f.slice(0, -4).toLowerCase()}/`, [`src/content/service/${f}`]);
+}
+
 // https://astro.build/config
 export default defineConfig({
   output: "static",
@@ -67,7 +85,9 @@ export default defineConfig({
         const match = PRIORITIES.find(([pattern]) => pattern.test(pathname));
         item.priority = match ? match[1] : 0.5;
         item.changefreq = match ? match[2] : "yearly";
-        item.lastmod = new Date().toISOString();
+        const sources = SOURCES.get(new URL(item.url).pathname);
+        const lastmod = sources && lastChanged(sources);
+        if (lastmod) item.lastmod = lastmod;
         return item;
       },
     }),
